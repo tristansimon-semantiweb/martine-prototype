@@ -202,8 +202,8 @@
       "kind": "Semantiweb",
       "claude_connector": null,
       "url": null,
-      "note": "Semantiweb’s analysis interface, its own application. It reads the corpora deposited in Martine and processed by the data platform, with filters from the metadata and from the AI. Tomorrow’s, in place of the ICC.",
-      "tomorrow": true
+      "note": "Semantiweb’s analysis interface, its own application. It reads the corpora deposited in Martine and processed by the data platform, with filters from the metadata and from the AI. In the vision, in place of the ICC.",
+      "vision": true
     },
     {
       "id": "corpus_manager",

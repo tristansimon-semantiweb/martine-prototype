@@ -50,8 +50,8 @@ function draftTools(base: string[], draft: MethodDraft | undefined, key: string)
 }
 
 export function methodPhases(methodId: string, draft: MethodDraft | undefined, suggestions: MethodSuggestion[]): MethodPhaseView[] {
-	const file = methodFile(methodId);
-	if (!file) return [];
+	// A study type created in Martine has no file: its phases are the draft's.
+	const file = methodFile(methodId) ?? { phases: [] as MethodPhase[] };
 	const pending = suggestions.filter((s) => s.method === methodId && s.status === "pending");
 
 	const build = (id: string, label: string, name: string, optional: boolean, base: MethodTask[], isNew: boolean, phase?: MethodPhase): MethodPhaseView => {

@@ -3,6 +3,7 @@
 import { createContext, useCallback, useContext, useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import { askScripts } from "@/shared/lib/data";
+import { useMartine } from "@/shared/hooks/useMartine";
 import type { AskScript } from "@/shared/lib/types";
 
 // Ported from R&R's ChatDrawerProvider and useAskAi, reduced to what Martine
@@ -72,8 +73,12 @@ function useAskMartineState() {
 	const openChat = useCallback(() => setOpen(true), []);
 	const closeChat = useCallback(() => setOpen(false), []);
 
-	// ⌘K / Ctrl+K opens Ask Martine from anywhere, as Ask AI in R&R.
+	// ⌘K / Ctrl+K opens Ask Martine from anywhere, as Ask AI in R&R (when it
+	// is part of what the prototype shows).
+	const { has } = useMartine();
+	const enabled = has.askMartine;
 	useEffect(() => {
+		if (!enabled) return;
 		const onKey = (e: KeyboardEvent) => {
 			if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
 				e.preventDefault();
@@ -82,7 +87,7 @@ function useAskMartineState() {
 		};
 		window.addEventListener("keydown", onKey);
 		return () => window.removeEventListener("keydown", onKey);
-	}, []);
+	}, [enabled]);
 
 	return { open, openChat, closeChat, scope, turns, turnsFor, ask, newConversation };
 }

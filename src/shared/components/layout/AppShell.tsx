@@ -3,7 +3,7 @@
 import { usePathname } from "next/navigation";
 import { useEffect } from "react";
 import { SidebarProvider, useSidebar } from "@/shared/hooks/useSidebar";
-import { MartineProvider } from "@/shared/hooks/useMartine";
+import { MartineProvider, useMartine } from "@/shared/hooks/useMartine";
 import { ToastProvider } from "@/shared/components/ui/Toast";
 import { AskMartineProvider } from "@/features/ask-martine/AskMartineProvider";
 import { ChatDrawer } from "@/features/ask-martine/ChatDrawer";
@@ -36,9 +36,21 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 function ShellBody({ children }: { children: React.ReactNode }) {
 	const pathname = usePathname();
 	const { setMobileOpen } = useSidebar();
+	const { applyPreset } = useMartine();
 
 	// Close the mobile menu whenever the route changes.
 	useEffect(() => setMobileOpen(false), [pathname, setMobileOpen]);
+
+	// ?show=mvp|vision (Martine opened from Claude): what the prototype shows,
+	// applied once, then taken out of the address.
+	useEffect(() => {
+		const url = new URL(window.location.href);
+		const show = url.searchParams.get("show");
+		if (show !== "mvp" && show !== "vision") return;
+		applyPreset(show);
+		url.searchParams.delete("show");
+		window.history.replaceState(null, "", url.pathname + url.search);
+	}, [applyPreset]);
 
 	return (
 		<div className="flex h-screen overflow-hidden bg-[var(--color-canvas)]">

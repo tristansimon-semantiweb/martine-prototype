@@ -1,10 +1,11 @@
 "use client";
 
 import { createContext, useCallback, useContext, useMemo, useSyncExternalStore } from "react";
-import { methodEntry, registerDraftSkills, seedStudies, seedSuggestions } from "@/shared/lib/data";
+import { methodEntry, methodsIndex, personById, registerAddedMethods, registerDraftSkills, seedStudies, seedSuggestions } from "@/shared/lib/data";
+import { PRESETS, resolveFeatures, type FeatureId, type Features, type Preset } from "@/shared/lib/features";
 import { helpKey, type HelpDoc } from "@/shared/lib/help";
 import { corporaSeed, readFormat } from "@/shared/lib/corpus";
-import type { AddedStep, AddedTask, BriefReading, CatalogSkill, Corpus, CorpusFile, MethodSuggestion, MethodTask, FileCategory, PhaseStatus, RoleId, Study, StudyState } from "@/shared/lib/types";
+import type { Family, MethodIndexEntry, AddedStep, AddedTask, BriefReading, CatalogSkill, Corpus, CorpusFile, MethodSuggestion, MethodTask, FileCategory, PhaseStatus, RoleId, Study, StudyState } from "@/shared/lib/types";
 
 // The prototype's whole mutable state, persisted in localStorage like the R&R
 // prototype (useUserContent). Seeded from /data; "Reset the demo" restores it.
@@ -23,13 +24,11 @@ export interface MethodDraft {
 	removedPhases?: string[]; // published phases the draft removes
 }
 
-// Today: Martine as it is, with the Corpus Manager and the ICC. Tomorrow: the
-// study's corpora in Martine and the Explorer. A switch for the demo.
-export type Horizon = "today" | "tomorrow";
-
 interface MartineData {
 	role: RoleId;
-	horizon?: Horizon; // absent: today
+	features?: Partial<Features>; // what the prototype shows (Admin): absent, the MVP
+	addedMethods?: MethodIndexEntry[]; // study types created by a method owner
+	removedMethods?: string[]; // study types deleted by a method owner
 	studies: Study[];
 	suggestions: MethodSuggestion[];
 	drafts: Record<string, MethodDraft>; // key: method id
@@ -89,6 +88,7 @@ function read(): MartineData {
 		const saved = localStorage.getItem(KEY);
 		current = saved ? (JSON.parse(saved) as MartineData) : SEED;
 		registerDraftSkills(current.skillDrafts ?? []);
+		registerAddedMethods(current.addedMethods ?? [], current.removedMethods ?? []);
 	} catch {
 		current = SEED;
 	}
@@ -98,6 +98,7 @@ function read(): MartineData {
 function write(next: MartineData | null) {
 	current = next;
 	registerDraftSkills(next?.skillDrafts ?? []);
+	registerAddedMethods(next?.addedMethods ?? [], next?.removedMethods ?? []);
 	try {
 		if (next) localStorage.setItem(KEY, JSON.stringify(next));
 		else localStorage.removeItem(KEY);
@@ -112,6 +113,9 @@ function subscribe(l: () => void) {
 
 function useMartineState() {
 	const data = useSyncExternalStore(subscribe, read, () => SEED);
+	// False on the server and while hydrating: the saved state is not read yet,
+	// so nothing should be decided from it (a redirect, a page of the vision).
+	const hydrated = useSyncExternalStore(subscribe, () => true, () => false);
 
 	const update = useCallback((fn: (d: MartineData) => MartineData) => write(fn(read())), []);
 
@@ -148,7 +152,22 @@ function useMartineState() {
 	const actions = useMemo(
 		() => ({
 			setRole: (role: RoleId) => update((d) => ({ ...d, role })),
-			setHorizon: (horizon: Horizon) => update((d) => ({ ...d, horizon })),
+			setFeature: (id: FeatureId, on: boolean) => update((d) => ({ ...d, features: { ...resolveFeatures(d.features), [id]: on } })),
+			applyPreset: (p: Preset) => update((d) => ({ ...d, features: { ...PRESETS[p] } })),
+
+			// ── Study types (method owners) ──
+			addMethod: (name: string, family: Family): string => {
+				const base = name.toLowerCase().normalize("NFD").replace(/[^a-z0-9]+/g, "_").replace(/^_|_$/g, "") || "study_type";
+				const taken = new Set([...methodsIndex.map((m) => m.id), ...(read().addedMethods ?? []).map((m) => m.id)]);
+				let id = base;
+				for (let n = 2; taken.has(id); n++) id = `${base}_${n}`;
+				const entry: MethodIndexEntry = { id, name, family, format: "tasks", owner: personById(me)?.name ?? null, version: null, status: "draft", phases: 0, tasks: 0, skills: 0 };
+				update((d) => ({ ...d, addedMethods: [...(d.addedMethods ?? []), entry] }));
+				return id;
+			},
+			removeMethod: (id: string) => update((d) => ({ ...d, removedMethods: [...new Set([...(d.removedMethods ?? []), id])] })),
+			restoreMethod: (id: string) => update((d) => ({ ...d, removedMethods: (d.removedMethods ?? []).filter((x) => x !== id) })),
+
 			reset: () => write(null),
 
 			// ── Study notes, added tasks and steps (consultant) ──
@@ -460,7 +479,8 @@ function useMartineState() {
 		[update, patchState, patchStudy, patchDraft, patchCorpora, patchCorpus, me],
 	);
 
-	return { ...data, me, tomorrow: data.horizon === "tomorrow", corporaOf, ...actions };
+	const has = resolveFeatures(data.features);
+	return { ...data, me, has, hydrated, corporaOf, ...actions };
 }
 
 // Accepting a suggestion adds a sentence to the field, never replaces it, so

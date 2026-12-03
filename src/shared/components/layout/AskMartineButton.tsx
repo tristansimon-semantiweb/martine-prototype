@@ -2,11 +2,12 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Megaphone, MessageCircle } from "lucide-react";
+import { Megaphone, MessageCircle, SlidersHorizontal } from "lucide-react";
 import { useAskMartine } from "@/features/ask-martine/AskMartineProvider";
 import { useHasNews } from "@/features/whats-new/seen";
 import { cn } from "@/shared/lib/cn";
 import { useMartine } from "@/shared/hooks/useMartine";
+import { PRESET_LABEL, presetOf } from "@/shared/lib/features";
 
 // What's new, in the top band next to the account menu, on every page.
 export function HeaderActions() {
@@ -16,7 +17,7 @@ export function HeaderActions() {
 
 	return (
 		<div className="flex shrink-0 items-center gap-1.5">
-			<HorizonSwitch />
+			<ModeBadge />
 			<Link
 				href="/whats-new"
 				aria-current={onNews ? "page" : undefined}
@@ -40,7 +41,9 @@ export function HeaderActions() {
 export function AskMartineButton() {
 	const pathname = usePathname();
 	const { openChat, open, scope } = useAskMartine();
+	const { has } = useMartine();
 
+	if (!has.askMartine) return null;
 	if (pathname.startsWith("/ask")) return null;
 	if (open) return null;
 
@@ -59,29 +62,22 @@ export function AskMartineButton() {
 	);
 }
 
-// Today: Martine as it is (Corpus Manager, ICC). Tomorrow: the corpora in
-// Martine and the Explorer. One switch for the whole prototype.
-function HorizonSwitch() {
-	const { tomorrow, setHorizon } = useMartine();
+// What the prototype shows, MVP or Vision (or a mix: Custom), with the way
+// to Admin where it is set.
+function ModeBadge() {
+	const { has } = useMartine();
+	const preset = presetOf(has);
+	const label = preset ? PRESET_LABEL[preset] : "Custom";
 	return (
-		<div role="group" aria-label="Show Martine" className="flex rounded-[var(--radius)] border border-[var(--color-border)] bg-[var(--color-surface)] p-0.5 text-[13px] font-semibold">
-			{([
-				["today", "Today"],
-				["tomorrow", "Tomorrow"],
-			] as const).map(([h, label]) => {
-				const on = (h === "tomorrow") === tomorrow;
-				return (
-					<button
-						key={h}
-						onClick={() => setHorizon(h)}
-						aria-pressed={on}
-						title={h === "today" ? "Martine as it is: Corpus Manager and ICC" : "Tomorrow: the corpora in Martine, the analysis in the Explorer"}
-						className={cn("rounded-[var(--radius-sm)] px-2.5 py-1", on ? (h === "tomorrow" ? "bg-[var(--color-accent)] text-white" : "bg-[var(--color-accent-dim)] text-[var(--color-accent)]") : "text-[var(--color-ink-secondary)] hover:bg-[var(--color-hover)]")}
-					>
-						{label}
-					</button>
-				);
-			})}
-		</div>
+		<Link
+			href="/admin"
+			title="What the prototype shows: set it in Admin"
+			className={cn(
+				"inline-flex h-8 items-center gap-1.5 rounded-[var(--radius)] border px-2.5 text-[13px] font-semibold no-underline",
+				preset === "mvp" ? "border-[var(--color-border)] text-[var(--color-ink-secondary)] hover:border-[var(--color-accent)]" : "border-[var(--color-accent)] bg-[var(--color-accent-dim)] text-[var(--color-accent)]",
+			)}
+		>
+			<SlidersHorizontal size={13} aria-hidden /> {label}
+		</Link>
 	);
 }

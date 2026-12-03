@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { TopBand } from "@/shared/components/layout/TopBand";
+import { VisionOnly } from "@/shared/components/layout/VisionOnly";
 import { PillTabs } from "@/shared/components/layout/PillTabs";
 import { useMartine } from "@/shared/hooks/useMartine";
 import { methodEntry } from "@/shared/lib/data";
@@ -10,15 +11,16 @@ import { dueDate } from "@/shared/lib/format";
 import { methodLabel } from "@/shared/lib/martineContext";
 
 // The study header and its tabs, shared by Overview, Steps, Files and Team;
-// tomorrow, Corpus too (the analysis then happens in the Explorer, its own
+// with corpora (the vision), Corpus too (the analysis then happens in the Explorer, its own
 // application).
 // The header shows the study's identifier and method version: what the
 // Martine connector knows it by.
 export function StudyFrame({ id, children }: { id: string; children: React.ReactNode }) {
 	const pathname = usePathname();
-	const { studies, tomorrow } = useMartine();
+	const { studies, has, hydrated } = useMartine();
 	const study = studies.find((s) => s.id === id);
 
+	if (!has.studies) return hydrated ? <VisionOnly what="Studies" /> : null;
 	if (!study) {
 		return (
 			<>
@@ -57,7 +59,7 @@ export function StudyFrame({ id, children }: { id: string; children: React.React
 				items={[
 					{ href: base, label: "Overview" },
 					{ href: `${base}/steps`, label: "Steps" },
-					...(tomorrow ? [{ href: `${base}/corpus`, label: "Corpus" }] : []),
+					...(has.corpora ? [{ href: `${base}/corpus`, label: "Corpus" }] : []),
 					{ href: `${base}/files`, label: "Files" },
 					{ href: `${base}/team`, label: "Team" },
 				]}

@@ -43,8 +43,27 @@ export function studyTypeDefinition(id: string): StudyTypeDefinition | null {
 	return studyTypes[id] ?? null;
 }
 
+// Study types created or deleted by a method owner live in the local store;
+// the store registers them here, so every lookup sees the same list.
+let addedMethods: MethodIndexEntry[] = [];
+let removedMethods: string[] = [];
+export function registerAddedMethods(added: MethodIndexEntry[], removed: string[]) {
+	addedMethods = added;
+	removedMethods = removed;
+}
+
+// The study types as they stand: the imported ones and those created here,
+// less those deleted.
+export function allMethods(): MethodIndexEntry[] {
+	return [...methodsIndex, ...addedMethods].filter((m) => !removedMethods.includes(m.id));
+}
+
+export function isRemovedMethod(id: string): boolean {
+	return removedMethods.includes(id);
+}
+
 export function methodEntry(id: string): MethodIndexEntry | undefined {
-	return methodsIndex.find((m) => m.id === id);
+	return methodsIndex.find((m) => m.id === id) ?? addedMethods.find((m) => m.id === id);
 }
 
 export function methodFile(id: string): MethodFile | undefined {

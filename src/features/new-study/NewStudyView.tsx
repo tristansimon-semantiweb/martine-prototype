@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { TopBand } from "@/shared/components/layout/TopBand";
 import { useMartine } from "@/shared/hooks/useMartine";
+import { VisionOnly } from "@/shared/components/layout/VisionOnly";
 import { useToast } from "@/shared/components/ui/Toast";
 import { briefReadings, briefs, methodEntry } from "@/shared/lib/data";
 import { dueDate, plural } from "@/shared/lib/format";
@@ -17,6 +18,12 @@ function recognise(text: string): string {
 }
 
 export function NewStudyView() {
+	const { has, hydrated } = useMartine();
+	if (!hydrated) return null;
+	return has.studies ? <NewStudy /> : <VisionOnly what="Studies" />;
+}
+
+function NewStudy() {
 	const router = useRouter();
 	const toast = useToast();
 	const { createStudy } = useMartine();

@@ -8,14 +8,14 @@ Martine est le Studio de l'analyste : on y crée l'étude, on y dépose les fich
 
 Toute étude peut avoir un ou plusieurs corpus (la marque et ses concurrents, le social et les avis). La méthode dit quelle phase les construit et quelles phases les lisent.
 
-## 2. Aujourd'hui et demain dans le prototype
+## 2. MVP et vision dans le prototype
 
-Un sélecteur en haut de chaque page, *Today* / *Tomorrow* :
+Les corpus et l'Explorer font partie de la vision, réglée dans Admin (avec les études et Ask Martine) :
 
-- **Today** : Martine telle qu'elle est, sans corpus. Les tâches ouvrent Files Tools, le Corpus Manager et l'ICC, comme le disent les méthodes.
-- **Tomorrow** : l'onglet Corpus, les bandeaux sur les phases et l'Explorer. Les méthodes ne sont pas réécrites : sur une tâche écrite pour le Corpus Manager ou l'ICC, une ligne dit ce qui la remplace demain.
+- **Sans eux** : Martine telle qu'elle est. Les tâches ouvrent Files Tools, le Corpus Manager et l'ICC, comme le disent les méthodes.
+- **Avec eux** : l'onglet Corpus, les bandeaux sur les phases et l'Explorer. Les méthodes ne sont pas réécrites : sur une tâche écrite pour le Corpus Manager ou l'ICC, une ligne dit ce qui la remplace.
 
-Demain part d'aujourd'hui : Hair skinification (phase 2 en cours) a son corpus nommé, sans fichiers encore ; le brand audit Lumen Café a un corpus de la marque et un des concurrents ; les études livrées ont été faites avec le Corpus Manager.
+La vision part de l'existant : Hair skinification (phase 2 en cours) a son corpus nommé, sans fichiers encore ; le brand audit Lumen Café a un corpus de la marque et un des concurrents ; les études livrées ont été faites avec le Corpus Manager.
 
 ## 3. Le parcours, demain
 
@@ -44,5 +44,5 @@ Côté Explorer, prévu mais pas encore développé : s'ouvrir sur une étude et
 
 - Données fictives : `data/corpus.json` (corpus de départ par étude, sources et formats acceptés).
 - La phase qui construit ou lit les corpus : champ `corpus` (`build`, `analyse`) d'une phase dans `data/methods/*.json`, conservé à chaque import.
-- Logique : `src/shared/lib/corpus.ts` ; état dans le store local (`horizon`, `corporaOf`, `addCorpus`, `renameCorpus`, `deposit`, `removeCorpusFile`). L'Explorer est dans `data/catalog.json` avec `tomorrow: true`.
+- Logique : `src/shared/lib/corpus.ts` ; état dans le store local (`features`, voir `src/shared/lib/features.ts` ; `corporaOf`, `addCorpus`, `renameCorpus`, `deposit`, `removeCorpusFile`). L'Explorer est dans `data/catalog.json` avec `vision: true`.
 - Écrans : `src/features/corpus/`. Le traitement prend quelques secondes dans le prototype. L'adresse de l'Explorer reste hors du prototype : un clic dit où il mènerait.

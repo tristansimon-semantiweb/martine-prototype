@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
+import Link from "next/link";
 import { ExternalLink, FileUp, Loader2 } from "lucide-react";
 import { useMartine } from "@/shared/hooks/useMartine";
 import { useToast } from "@/shared/components/ui/Toast";
@@ -27,19 +28,19 @@ export const STAGE_TONE: Record<CorpusStage, string> = {
 // refused with its reason; the processing starts on its own; once ready, the
 // corpus opens in the Explorer, its own application.
 export function CorpusView({ id }: { id: string }) {
-	const { studies, corporaOf, addCorpus, tomorrow, setHorizon } = useMartine();
+	const { studies, corporaOf, addCorpus, has } = useMartine();
 	const study = studies.find((s) => s.id === id);
 	const corpora = corporaOf(id);
 	const now = useCorporaClock(corpora);
 	if (!study) return null;
-	if (!tomorrow) {
+	if (!has.corpora) {
 		return (
 			<div className="mx-auto max-w-[1240px] px-6 py-7">
 				<div className={`${card} flex flex-col items-start gap-2 px-6 py-5`}>
-					<p className="m-0 text-[15px] text-[var(--color-ink-secondary)]">Today, the corpus is built with Files Tools and the Corpus Manager, and read in the ICC. The study’s corpora come with tomorrow’s Martine.</p>
-					<button onClick={() => setHorizon("tomorrow")} className="text-sm font-semibold text-[var(--color-accent)]">
-						See tomorrow
-					</button>
+					<p className="m-0 text-[15px] text-[var(--color-ink-secondary)]">Corpora are part of the vision: today the corpus is built with Files Tools and the Corpus Manager, and read in the ICC.</p>
+					<Link href="/admin" className="text-sm font-semibold">
+						Turn them on in Admin
+					</Link>
 				</div>
 			</div>
 		);

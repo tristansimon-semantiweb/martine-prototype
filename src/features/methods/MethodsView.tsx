@@ -8,7 +8,9 @@ import { TopBand } from "@/shared/components/layout/TopBand";
 import { FamilyPill } from "@/shared/components/ui/Family";
 import { useToast } from "@/shared/components/ui/Toast";
 import { useMartine } from "@/shared/hooks/useMartine";
-import { methodsIndex, personById, studyTypeDefinition } from "@/shared/lib/data";
+import { allMethods, personById, studyTypeDefinition } from "@/shared/lib/data";
+import { Modal } from "@/shared/components/ui/Modal";
+import type { MethodIndexEntry } from "@/shared/lib/types";
 import { plural } from "@/shared/lib/format";
 import { cn } from "@/shared/lib/cn";
 import type { Family } from "@/shared/lib/types";
@@ -18,18 +20,20 @@ const FAMILIES: (Family | "All")[] = ["All", "SML", "Monitoring", "Trends"];
 // One row per method: counts come from the method files. A 0 in Skills is
 // highlighted: that is where a skill would save the most time.
 export function MethodsView() {
-	const { suggestions, drafts, studies, me } = useMartine();
+	const { suggestions, drafts, studies, me, role, addMethod, has } = useMartine();
 	const toast = useToast();
+	const [creating, setCreating] = useState(false);
+	const list = allMethods();
 	const router = useRouter();
 	const [family, setFamily] = useState<Family | "All">("All");
 	const [query, setQuery] = useState("");
 	const [mine, setMine] = useState(false);
 	// Mine: the study types you own, and those your studies are run with.
 	const myName = personById(me)?.name;
-	const usedByMe = new Set(studies.filter((s) => s.team.some((t) => t.person === me)).map((s) => s.method.id));
-	const isMine = (m: (typeof methodsIndex)[number]) => (myName !== undefined && m.owner === myName) || usedByMe.has(m.id);
+	const usedByMe = new Set((has.studies ? studies : []).filter((s) => s.team.some((t) => t.person === me)).map((s) => s.method.id));
+	const isMine = (m: MethodIndexEntry) => (myName !== undefined && m.owner === myName) || usedByMe.has(m.id);
 
-	const rows = methodsIndex.filter((m) => !mine || isMine(m)).filter((m) => family === "All" || m.family === family).filter((m) => !query.trim() || m.name.toLowerCase().includes(query.trim().toLowerCase()));
+	const rows = list.filter((m) => !mine || isMine(m)).filter((m) => family === "All" || m.family === family).filter((m) => !query.trim() || m.name.toLowerCase().includes(query.trim().toLowerCase()));
 
 	return (
 		<>
@@ -39,7 +43,7 @@ export function MethodsView() {
 			</TopBand>
 			<div className="mx-auto flex max-w-[1240px] flex-col gap-4 px-6 py-7">
 				<div className="flex flex-wrap items-center gap-3">
-					<MineToggle mine={mine} onChange={setMine} all={methodsIndex.length} minecount={methodsIndex.filter(isMine).length} allLabel="All study types" label="Whose study types" />
+					<MineToggle mine={mine} onChange={setMine} all={list.length} minecount={list.filter(isMine).length} allLabel="All study types" label="Whose study types" />
 					<div role="group" aria-label="Family" className="flex flex-wrap gap-1">
 						{FAMILIES.map((f) => (
 							<button
@@ -63,12 +67,13 @@ export function MethodsView() {
 						placeholder="Search study types"
 						className="rr-input max-w-[260px] flex-1"
 					/>
-					<button
-						onClick={() => toast("Creating a study type is not in the prototype")}
-						className="ml-auto rounded-[var(--radius)] bg-[var(--color-accent)] px-4 py-2.5 text-sm font-semibold text-white hover:opacity-90"
-					>
-						New study type
-					</button>
+					{role === "method_owner" ? (
+						<button onClick={() => setCreating(true)} className="ml-auto rounded-[var(--radius)] bg-[var(--color-accent)] px-4 py-2.5 text-sm font-semibold text-white hover:opacity-90">
+							New study type
+						</button>
+					) : (
+						<span className="ml-auto text-sm text-[var(--color-ink-muted)]">Method owners create and delete study types</span>
+					)}
 				</div>
 
 				<div className="overflow-x-auto rounded-[var(--radius-lg)] border border-[var(--color-border)] bg-[var(--color-surface)] shadow-[var(--shadow-xs)]">
@@ -128,7 +133,7 @@ export function MethodsView() {
 													{draft?.saved && <span className="text-sm text-[var(--color-ink-muted)]">draft v{draft.version}</span>}
 												</span>
 											) : (
-												<span className="text-[var(--color-ink-muted)]">To document</span>
+												<span className="text-[var(--color-ink-muted)]">{m.status === "draft" ? "Draft" : "To document"}</span>
 											)}
 										</td>
 									</tr>
@@ -137,7 +142,7 @@ export function MethodsView() {
 							{rows.length === 0 && (
 								<tr>
 									<td colSpan={6} className="px-5 py-6 text-[var(--color-ink-muted)]">
-										{mine ? "None of your studies runs on a study type of this family, and you own none." : "No study type matches these filters."}
+										{mine ? (has.studies ? "None of your studies runs on a study type of this family, and you own none." : "You own no study type of this family.") : "No study type matches these filters."}
 									</td>
 								</tr>
 							)}
@@ -148,6 +153,54 @@ export function MethodsView() {
 					Phases, tasks and skills come from each study type’s method. A 0 in Skills shows where a skill would save the most time.
 				</p>
 			</div>
+			<NewStudyType
+				open={creating}
+				onClose={() => setCreating(false)}
+				onCreate={(name, fam) => {
+					const id = addMethod(name, fam);
+					setCreating(false);
+					toast(`“${name}” created: write its method, phase by phase`);
+					router.push(`/study-types/${id}/method`);
+				}}
+			/>
 		</>
+	);
+}
+
+// A new study type: its name and family. Its method starts empty; the owner
+// writes it phase by phase in the Method tab, then publishes it.
+function NewStudyType({ open, onClose, onCreate }: { open: boolean; onClose: () => void; onCreate: (name: string, family: Family) => void }) {
+	const [name, setName] = useState("");
+	const [family, setFamily] = useState<Family>("SML");
+	return (
+		<Modal open={open} onClose={onClose} title="New study type">
+			<form
+				onSubmit={(e) => {
+					e.preventDefault();
+					if (!name.trim()) return;
+					onCreate(name.trim(), family);
+					setName("");
+				}}
+				className="flex flex-col gap-3 text-sm"
+			>
+				<input autoFocus value={name} onChange={(e) => setName(e.target.value)} aria-label="Name" placeholder="Name, e.g. Packaging test" className="rr-input" />
+				<div role="group" aria-label="Family" className="flex gap-1">
+					{FAMILIES.filter((f): f is Family => f !== "All").map((f) => (
+						<button
+							key={f}
+							type="button"
+							onClick={() => setFamily(f)}
+							aria-pressed={family === f}
+							className={cn("rounded-[var(--radius-sm)] px-3 py-1 font-semibold", family === f ? "bg-[var(--color-accent-dim)] text-[var(--color-accent)]" : "hover:bg-[var(--color-hover)]")}
+						>
+							{f}
+						</button>
+					))}
+				</div>
+				<button type="submit" disabled={!name.trim()} className="self-start rounded-[var(--radius)] bg-[var(--color-accent)] px-4 py-2 font-semibold text-white disabled:opacity-40">
+					Create the study type
+				</button>
+			</form>
+		</Modal>
 	);
 }

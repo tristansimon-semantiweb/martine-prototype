@@ -67,7 +67,7 @@ export interface MethodIndexEntry {
 	format: MethodFormat | null;
 	owner: string | null;
 	version: string | null;
-	status: "published" | "to_document";
+	status: "published" | "to_document" | "draft"; // draft: created in Martine, not published yet
 	phases?: number;
 	tasks?: number;
 	skills?: number;
@@ -130,7 +130,7 @@ export interface CatalogTool {
 	aliases?: string[]; // patterns that find the tool in the method files' text
 	url: string | null; // where to open it (null: internal, not in the prototype)
 	note?: string; // what it is, when the method files say more than its name
-	tomorrow?: boolean; // part of tomorrow's Martine only (the Explorer)
+	vision?: boolean; // part of the vision only (the Explorer), not of the MVP
 }
 
 export interface Catalog {

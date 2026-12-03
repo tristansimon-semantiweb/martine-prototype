@@ -24,10 +24,13 @@ const subscribe = (l: () => void) => {
 let state: boolean | null = null;
 const read = () => {
 	if (state === null) {
+		// Framed (Martine in Claude, as an MCP App): folded unless chosen otherwise.
+		const framed = window.self !== window.top;
 		try {
-			state = localStorage.getItem(KEY) === "1";
+			const saved = localStorage.getItem(KEY);
+			state = saved === null ? framed : saved === "1";
 		} catch {
-			state = false;
+			state = framed;
 		}
 	}
 	return state;

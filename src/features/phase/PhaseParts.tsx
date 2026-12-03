@@ -230,14 +230,14 @@ export function taskRows(task: MethodTask, format: MethodFormat, slots: Partial<
 // A tool as an action in a study: "Open Talkwalker" opens it in a new tab.
 // Semantiweb's internal tools have no address in the prototype: the button
 // says so and leads to the tool's page in Tools.
-// Tomorrow, in a study, the chain the data platform replaces opens what takes over:
+// In the vision, in a study, the chain the data platform replaces opens what takes over:
 // Files Tools and the Corpus Manager the study's Corpus tab, the ICC the
 // Explorer (its own application). Elsewhere (a method), the tool itself.
 const TO_CORPUS = ["files_tool", "corpus_manager"];
 
 export function ToolOpenButton({ id, toConfirm, study, phase, phaseName }: { id: string; toConfirm?: boolean; study?: Study; phase?: string; phaseName?: string }) {
-	const { tomorrow } = useMartine();
-	if (!tomorrow) return <ExternalToolButton id={id} toConfirm={toConfirm} />;
+	const { has } = useMartine();
+	if (!has.corpora) return <ExternalToolButton id={id} toConfirm={toConfirm} />;
 	if (study && id === "icc") return <OpenInExplorer study={study} phase={phase} phaseName={phaseName} variant="outline" />;
 	if (study && TO_CORPUS.includes(id)) {
 		return (

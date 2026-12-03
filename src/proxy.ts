@@ -15,6 +15,8 @@ export function proxy(request: NextRequest) {
 }
 
 export const config = {
-	// Everything but the code page itself, Next's static files and the favicon.
-	matcher: ["/((?!access|_next/static|_next/image|favicon.ico).*)"],
+	// Everything but the code page itself, the MCP server and the sign-in of
+	// the framed app in Claude (both check the code themselves), Next's static
+	// files and the favicon.
+	matcher: ["/((?!access|mcp|embed|_next/static|_next/image|favicon.ico).*)"],
 };

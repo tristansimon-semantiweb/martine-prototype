@@ -2,9 +2,10 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { BookOpen, FolderKanban, Layers, PanelLeftClose, PanelLeftOpen, Puzzle, Wrench, X } from "lucide-react";
+import { BookOpen, FolderKanban, Layers, PanelLeftClose, PanelLeftOpen, Puzzle, SlidersHorizontal, Wrench, X } from "lucide-react";
 import { cn } from "@/shared/lib/cn";
 import { useSidebar } from "@/shared/hooks/useSidebar";
+import { useMartine } from "@/shared/hooks/useMartine";
 
 // Adapted from R&R's FilterRail: same structure (an 88 px logo band lined up
 // with the page header, then the content), without the filters. The work
@@ -31,6 +32,7 @@ export function Sidebar() {
 	const { mobileOpen, setMobileOpen, collapsed, toggle } = useSidebar();
 	// Folded applies from the desktop width; the mobile drawer stays full.
 	const hide = collapsed && "md:sr-only";
+	const { has } = useMartine();
 	const onStudies = pathname === "/" || pathname.startsWith("/studies");
 
 	return (
@@ -54,7 +56,7 @@ export function Sidebar() {
 				style={{ zIndex: "var(--z-sidebar)" }}
 			>
 				<div className={cn("flex h-[var(--band-h)] shrink-0 items-center gap-2.5 border-b border-[var(--color-border)] px-[18px]", collapsed && "md:flex-col md:justify-center md:gap-1.5 md:px-0")}>
-					<Link href="/" title="Studies" aria-label="Martine, back to Studies" className="flex h-7 items-center rounded-[var(--radius-sm)] bg-[var(--color-accent)] px-2.5 text-sm font-bold text-white no-underline hover:opacity-90">
+					<Link href={has.studies ? "/" : "/study-types"} title="Martine" aria-label="Martine, home" className="flex h-7 items-center rounded-[var(--radius-sm)] bg-[var(--color-accent)] px-2.5 text-sm font-bold text-white no-underline hover:opacity-90">
 						M
 					</Link>
 					<span className={cn("leading-tight", collapsed && "md:hidden")}>
@@ -84,6 +86,7 @@ export function Sidebar() {
 
 
 				<nav aria-label="Sections" className={cn("flex flex-col gap-0.5 overflow-y-auto p-3", collapsed && "md:px-2")}>
+					{has.studies && (
 					<Link
 						href="/"
 						title={collapsed ? "Studies" : undefined}
@@ -97,13 +100,16 @@ export function Sidebar() {
 						<FolderKanban size={17} aria-hidden className="shrink-0 text-[var(--color-accent)]" />
 						<span className={cn(hide)}>Studies</span>
 					</Link>
-					{GROUPS.map((g) => (
+					)}
+					{GROUPS.map((g, i) => (
 						<div key={g.label} role="group" aria-labelledby={`nav-${g.label}`} className="flex flex-col gap-0.5">
 							<div
 								id={`nav-${g.label}`}
 								className={cn(
 									"mx-2.5 mb-1 mt-4 border-t border-[var(--color-border)] pt-3 text-[11px] font-semibold uppercase tracking-wide text-[var(--color-ink-muted)]",
 									collapsed && "md:mx-1 md:mb-0 md:mt-3 md:pt-2",
+									// Without studies (MVP), the methodology opens the sidebar.
+									i === 0 && !has.studies && "mt-1 border-t-0 pt-1",
 								)}
 							>
 								<span className={cn(hide)}>{g.label}</span>
@@ -131,6 +137,21 @@ export function Sidebar() {
 						</div>
 					))}
 				</nav>
+				<div className={cn("mt-auto border-t border-[var(--color-border)] p-3", collapsed && "md:px-2")}>
+					<Link
+						href="/admin"
+						title={collapsed ? "Admin" : undefined}
+						aria-current={pathname === "/admin" ? "page" : undefined}
+						className={cn(
+							"flex items-center gap-2.5 rounded-[var(--radius-sm)] px-2.5 py-1.5 text-[13px] transition-colors",
+							collapsed && "md:justify-center md:px-0 md:py-2",
+							pathname === "/admin" ? "bg-[var(--color-accent-dim)] font-semibold text-[var(--color-accent)]" : "text-[var(--color-ink-secondary)] hover:bg-[var(--color-hover)] hover:text-[var(--color-ink)]",
+						)}
+					>
+						<SlidersHorizontal size={15} aria-hidden className="shrink-0 text-[var(--color-ink-muted)]" />
+						<span className={cn(hide)}>Admin</span>
+					</Link>
+				</div>
 			</aside>
 		</>
 	);

@@ -4,13 +4,37 @@
   },
   "entries": [
     {
+      "date": "2026-12-03",
+      "summary": "The MVP and the vision, set in Admin; Martine in Claude.",
+      "items": [
+        {
+          "kind": "new",
+          "title": "Martine in Claude",
+          "text": "Martine shows inside a Claude conversation, as an MCP App: ask Claude to open Martine or a study type’s method, and the app appears in the conversation, on that page, with Full screen and Open in a new tab. Connect it in Claude (Settings, Connectors, Add custom connector) with Martine’s address followed by /mcp?key= and the access code.",
+          "href": "/study-types"
+        },
+        {
+          "kind": "new",
+          "title": "MVP or vision, set in Admin",
+          "text": "Admin (bottom of the sidebar) sets what the prototype shows. The MVP: the methods, which their owners edit, create and delete, and the analysts’ requests for a skill or a change on a step. The vision adds the studies, their corpora and the Explorer, and Ask Martine. A preset or feature by feature; the badge at the top says which. The prototype opens on the MVP.",
+          "href": "/admin"
+        },
+        {
+          "kind": "new",
+          "title": "Method owners create and delete study types",
+          "text": "On Study types, New study type (name and family) creates a study type whose method the owner writes phase by phase; Delete this study type, on its page, removes it, with Undo.",
+          "href": "/study-types"
+        }
+      ]
+    },
+    {
       "date": "2026-11-24",
       "summary": "Documents work by phase, tasks put their tools and skills up front, and the first version narrows its scope.",
       "items": [
         {
           "kind": "new",
-          "title": "Today and Tomorrow: Martine as it is, and with the corpora and the Explorer",
-          "text": "A switch at the top of every page. Today: Martine as it is, with Files Tools, the Corpus Manager and the ICC. Tomorrow: a Corpus tab in each study, with one card per corpus (a study can have several: the brand and its competitors); deposit the exports, each accepted or refused with its reason; the processing starts on its own; once ready, Open in Explorer opens the Explorer, its own application. The phases that build or read the corpora show where they stand, and the tasks written for the Corpus Manager or the ICC say what replaces them. Fictional files.",
+          "title": "Corpora and the Explorer (vision)",
+          "text": "Part of the vision (Admin). Without it, Martine as it is, with Files Tools, the Corpus Manager and the ICC. With it: a Corpus tab in each study, with one card per corpus (a study can have several: the brand and its competitors); deposit the exports, each accepted or refused with its reason; the processing starts on its own; once ready, Open in Explorer opens the Explorer, its own application. The phases that build or read the corpora show where they stand, and the tasks written for the Corpus Manager or the ICC say what replaces them. Fictional files.",
           "href": "/studies/BA-2611-02/steps?phase=4"
         },
         {

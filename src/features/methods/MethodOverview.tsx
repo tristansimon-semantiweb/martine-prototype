@@ -18,7 +18,7 @@ const h2 = "m-0 font-[family-name:var(--font-body)] text-[15px] font-semibold";
 // it, planned days); the suggestions waiting for the owner; its phases (each
 // opens in the Method tab); the method file's terms and notes.
 export function MethodOverview({ id }: { id: string }) {
-	const { studies, suggestions, drafts } = useMartine();
+	const { studies, suggestions, drafts, has } = useMartine();
 	const router = useRouter();
 	const pathname = usePathname();
 	const params = useSearchParams();
@@ -55,11 +55,11 @@ export function MethodOverview({ id }: { id: string }) {
 				) : (
 					<p className="m-0 text-[var(--color-ink-muted)]">[Definition to write: what this study type is and the question it answers]</p>
 				)}
-				<dl className="m-0 grid overflow-hidden rounded-[var(--radius-md)] border border-[var(--color-border)] text-sm sm:grid-cols-4 sm:divide-x sm:divide-[var(--color-border)] max-sm:divide-y max-sm:divide-[var(--color-border)]">
+				<dl className="m-0 grid overflow-hidden rounded-[var(--radius-md)] border border-[var(--color-border)] text-sm sm:grid-flow-col sm:auto-cols-fr sm:divide-x sm:divide-[var(--color-border)] max-sm:divide-y max-sm:divide-[var(--color-border)]">
 					{[
 						["Method owner", m.owner ?? "To name"],
-						["Version", m.version ? `v${m.version}, published${draft ? `; draft v${draft.version}${draft.saved ? " saved" : ""}` : ""}` : "To document"],
-						["Used by", plural(using.length, "study in progress", "studies in progress")],
+						["Version", m.version ? `v${m.version}, published${draft ? `; draft v${draft.version}${draft.saved ? " saved" : ""}` : ""}` : m.status === "draft" ? "Draft, created in Martine" : "To document"],
+						...(has.studies ? [["Used by", plural(using.length, "study in progress", "studies in progress")]] : []),
 						["Planned", m.version ? planned : "[not documented]"],
 					].map(([k, v]) => (
 						<div key={k} className="flex flex-col gap-1 px-4 py-3">

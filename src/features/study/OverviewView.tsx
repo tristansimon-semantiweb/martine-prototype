@@ -32,12 +32,12 @@ const shortDate = (iso: string) => new Date(`${iso}T12:00:00`).toLocaleDateStrin
 // and what is open with the client; the decisions and the latest documents.
 // On the side: the team, similar studies, and what Claude knows (folded).
 export function OverviewView({ id }: { id: string }) {
-	const { studies, corporaOf, tomorrow } = useMartine();
+	const { studies, corporaOf, has } = useMartine();
 	const study = studies.find((s) => s.id === id);
 	const corpora = corporaOf(id);
 	const clock = useCorporaClock(corpora);
 	if (!study) return null;
-	const corpusLine = tomorrow ? corporaLine(corpora, clock) : undefined;
+	const corpusLine = has.corpora ? corporaLine(corpora, clock) : undefined;
 
 	const views = phaseViews(study);
 	const method = methodEntry(study.method.id);
@@ -125,7 +125,7 @@ export function OverviewView({ id }: { id: string }) {
 					</section>
 				)}
 
-				{tomorrow && <CorpusSummary study={study} className={`${card} px-6 py-4`} />}
+				{has.corpora && <CorpusSummary study={study} className={`${card} px-6 py-4`} />}
 
 				<div>
 					<section aria-labelledby="docs" className={tile}>
