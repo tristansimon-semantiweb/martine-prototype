@@ -9,6 +9,12 @@
       "items": [
         {
           "kind": "new",
+          "title": "Start a study",
+          "text": "A Start a study button at the top of the sidebar: which team you are in (asked once, remembered), then which study you are starting; Martine opens its method on the first step, with what that step needs.",
+          "href": "/study-types"
+        },
+        {
+          "kind": "new",
           "title": "What you need at each step",
           "text": "A study type now opens on its method, step 0 first. Each step starts with what it needs, each a link to open: best practices and documentation, its skills, its tools; Walk me through in Claude takes the step task by task. A step with no documentation says so.",
           "href": "/study-types/trend_report/method"

@@ -6,6 +6,7 @@ import { BookOpen, FolderKanban, Layers, PanelLeftClose, PanelLeftOpen, Puzzle, 
 import { cn } from "@/shared/lib/cn";
 import { useSidebar } from "@/shared/hooks/useSidebar";
 import { useMartine } from "@/shared/hooks/useMartine";
+import { StartStudyButton } from "@/features/start/StartStudy";
 
 // Adapted from R&R's FilterRail: same structure (an 88 px logo band lined up
 // with the page header, then the content), without the filters. The work
@@ -87,6 +88,12 @@ export function Sidebar() {
 
 
 				<nav aria-label="Sections" className={cn("flex flex-col gap-0.5 overflow-y-auto p-3", collapsed && "md:px-2")}>
+					{!has.studies && (
+						<>
+							<StartStudyButton className={cn("w-full", collapsed && "md:hidden")} />
+							{collapsed && <StartStudyButton compact className="mx-auto hidden md:inline-flex" />}
+						</>
+					)}
 					{has.studies && (
 					<Link
 						href="/"

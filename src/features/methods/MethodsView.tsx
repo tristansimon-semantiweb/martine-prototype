@@ -67,12 +67,10 @@ export function MethodsView() {
 						placeholder="Search study types"
 						className="rr-input max-w-[260px] flex-1"
 					/>
-					{role === "method_owner" ? (
+					{role === "method_owner" && (
 						<button onClick={() => setCreating(true)} className="ml-auto rounded-[var(--radius)] bg-[var(--color-accent)] px-4 py-2.5 text-sm font-semibold text-white hover:opacity-90">
 							New study type
 						</button>
-					) : (
-						<span className="ml-auto text-sm text-[var(--color-ink-muted)]">Method owners create and delete study types</span>
 					)}
 				</div>
 

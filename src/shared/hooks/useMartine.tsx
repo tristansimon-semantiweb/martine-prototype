@@ -29,6 +29,7 @@ interface MartineData {
 	features?: Partial<Features>; // what the prototype shows (Admin): absent, the MVP
 	addedMethods?: MethodIndexEntry[]; // study types created by a method owner
 	removedMethods?: string[]; // study types deleted by a method owner
+	myTeam?: Family; // the analyst's team, asked once by Start a study
 	studies: Study[];
 	suggestions: MethodSuggestion[];
 	drafts: Record<string, MethodDraft>; // key: method id
@@ -165,6 +166,7 @@ function useMartineState() {
 				update((d) => ({ ...d, addedMethods: [...(d.addedMethods ?? []), entry] }));
 				return id;
 			},
+			setMyTeam: (team: Family) => update((d) => ({ ...d, myTeam: team })),
 			removeMethod: (id: string) => update((d) => ({ ...d, removedMethods: [...new Set([...(d.removedMethods ?? []), id])] })),
 			restoreMethod: (id: string) => update((d) => ({ ...d, removedMethods: (d.removedMethods ?? []).filter((x) => x !== id) })),
 
