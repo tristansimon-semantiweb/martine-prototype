@@ -1,6 +1,7 @@
 // What the prototype shows: the MVP (the methods, edited by their owners; the
 // analysts request skills and suggest changes on a step), or the vision
-// (studies, corpora and the Explorer). Ask Martine guides in both. Set in Admin, per feature
+// (studies, corpora and the Explorer, Ask Martine). In the MVP, the
+// conversation happens in Claude. Set in Admin, per feature
 // or with a preset. Kept in this browser, like the rest of the demo.
 export const FEATURES = [
 	{ id: "studies", label: "Studies", about: "The study workspace: the studies, their steps, files and team, and New study." },
@@ -13,7 +14,7 @@ export type Features = Record<FeatureId, boolean>;
 export type Preset = "mvp" | "vision";
 
 export const PRESETS: Record<Preset, Features> = {
-	mvp: { studies: false, corpora: false, askMartine: true },
+	mvp: { studies: false, corpora: false, askMartine: false },
 	vision: { studies: true, corpora: true, askMartine: true },
 };
 

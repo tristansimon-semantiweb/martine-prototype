@@ -35,12 +35,12 @@ const lead = (s: Study) => {
 	return c ? personById(c.person)?.name : undefined;
 };
 
-// Home. Without studies (the MVP), Martine opens on Start a study.
+// Home. Without studies (the MVP), Martine opens on the study types.
 export function StudiesView() {
 	const { has, hydrated } = useMartine();
 	const router = useRouter();
 	useEffect(() => {
-		if (hydrated && !has.studies) router.replace("/start");
+		if (hydrated && !has.studies) router.replace("/study-types");
 	}, [hydrated, has.studies, router]);
 	return has.studies ? <StudiesList /> : null;
 }

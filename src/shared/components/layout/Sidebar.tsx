@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { BookOpen, FolderKanban, Layers, PanelLeftClose, PanelLeftOpen, Puzzle, SlidersHorizontal, Wrench, X, Compass, FolderOpen } from "lucide-react";
+import { BookOpen, FolderKanban, Layers, PanelLeftClose, PanelLeftOpen, Puzzle, SlidersHorizontal, Wrench, X, FolderOpen } from "lucide-react";
 import { cn } from "@/shared/lib/cn";
 import { useSidebar } from "@/shared/hooks/useSidebar";
 import { useMartine } from "@/shared/hooks/useMartine";
@@ -57,7 +57,7 @@ export function Sidebar() {
 				style={{ zIndex: "var(--z-sidebar)" }}
 			>
 				<div className={cn("flex h-[var(--band-h)] shrink-0 items-center gap-2.5 border-b border-[var(--color-border)] px-[18px]", collapsed && "md:flex-col md:justify-center md:gap-1.5 md:px-0")}>
-					<Link href={has.studies ? "/" : "/start"} title="Martine" aria-label="Martine, home" className="flex h-7 items-center rounded-[var(--radius-sm)] bg-[var(--color-accent)] px-2.5 text-sm font-bold text-white no-underline hover:opacity-90">
+					<Link href={has.studies ? "/" : "/study-types"} title="Martine" aria-label="Martine, home" className="flex h-7 items-center rounded-[var(--radius-sm)] bg-[var(--color-accent)] px-2.5 text-sm font-bold text-white no-underline hover:opacity-90">
 						M
 					</Link>
 					<span className={cn("leading-tight", collapsed && "md:hidden")}>
@@ -87,21 +87,6 @@ export function Sidebar() {
 
 
 				<nav aria-label="Sections" className={cn("flex flex-col gap-0.5 overflow-y-auto p-3", collapsed && "md:px-2")}>
-					{!has.studies && (
-						<Link
-							href="/start"
-							title={collapsed ? "Start a study" : undefined}
-							aria-current={pathname === "/start" ? "page" : undefined}
-							className={cn(
-								"flex items-center gap-2.5 rounded-[var(--radius-sm)] px-2.5 py-2 text-[15px] font-semibold transition-colors",
-								collapsed && "md:justify-center md:px-0",
-								pathname === "/start" ? "bg-[var(--color-accent-dim)] text-[var(--color-accent)]" : "text-[var(--color-ink)] hover:bg-[var(--color-hover)]",
-							)}
-						>
-							<Compass size={17} aria-hidden className="shrink-0 text-[var(--color-accent)]" />
-							<span className={cn(hide)}>Start a study</span>
-						</Link>
-					)}
 					{has.studies && (
 					<Link
 						href="/"
