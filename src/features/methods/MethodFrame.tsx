@@ -62,8 +62,8 @@ export function MethodFrame({ id, children }: { id: string; children: React.Reac
 			<PillTabs
 				label="Study type tabs"
 				items={[
-					{ href: base, label: "Overview" },
 					{ href: `${base}/method`, label: "Method" },
+					{ href: base, label: "Overview" },
 				]}
 				aside={
 					role === "method_owner" ? (

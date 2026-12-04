@@ -8,7 +8,7 @@ import { useMartine } from "@/shared/hooks/useMartine";
 // ChatContextBar: it says what Martine is looking at.
 export function ChatInput({ study, onSend }: { study: string | null; onSend: (q: string) => void }) {
 	const [input, setInput] = useState("");
-	const { studies } = useMartine();
+	const { studies, has } = useMartine();
 	const current = study ? studies.find((s) => s.id === study) : null;
 
 	const submit = () => {
@@ -22,7 +22,7 @@ export function ChatInput({ study, onSend }: { study: string | null; onSend: (q:
 			<div className="flex flex-col gap-2 rounded-[var(--radius-xl)] border border-[var(--color-border)] bg-[var(--color-surface)] px-3 py-2.5 ring-1 ring-[var(--color-accent)]/20">
 				<div className="flex flex-wrap items-center gap-1.5">
 					<span className="inline-flex items-center gap-1 rounded-[var(--radius-xl)] border border-[var(--color-accent)]/30 bg-[var(--color-accent-dim)] px-2.5 py-1 text-[11px] font-medium text-[var(--color-accent)]">
-						{current ? `This study: ${current.short}` : "All your studies"}
+						{current ? `This study: ${current.short}` : has.studies ? "All your studies" : "Methods, documentation and past studies"}
 					</span>
 				</div>
 				<div className="flex items-center gap-2">

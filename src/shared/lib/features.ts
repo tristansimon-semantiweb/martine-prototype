@@ -1,11 +1,11 @@
 // What the prototype shows: the MVP (the methods, edited by their owners; the
 // analysts request skills and suggest changes on a step), or the vision
-// (studies, corpora and the Explorer, Ask Martine). Set in Admin, per feature
+// (studies, corpora and the Explorer). Ask Martine guides in both. Set in Admin, per feature
 // or with a preset. Kept in this browser, like the rest of the demo.
 export const FEATURES = [
 	{ id: "studies", label: "Studies", about: "The study workspace: the studies, their steps, files and team, and New study." },
 	{ id: "corpora", label: "Corpora and the Explorer", about: "In each study, its corpora: deposit the exports, follow the processing, open the Explorer.", needs: "studies" },
-	{ id: "askMartine", label: "Ask Martine", about: "The assistant, bottom right, answering on the studies with its sources.", needs: "studies" },
+	{ id: "askMartine", label: "Ask Martine", about: "The assistant, bottom right: it guides on the methods, the documentation and past studies, and with studies on, answers on them too. Always with its sources." },
 ] as const;
 
 export type FeatureId = (typeof FEATURES)[number]["id"];
@@ -13,7 +13,7 @@ export type Features = Record<FeatureId, boolean>;
 export type Preset = "mvp" | "vision";
 
 export const PRESETS: Record<Preset, Features> = {
-	mvp: { studies: false, corpora: false, askMartine: false },
+	mvp: { studies: false, corpora: false, askMartine: true },
 	vision: { studies: true, corpora: true, askMartine: true },
 };
 

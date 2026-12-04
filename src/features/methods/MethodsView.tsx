@@ -96,12 +96,12 @@ export function MethodsView() {
 								return (
 									<tr
 										key={m.id}
-										onClick={() => router.push(`/study-types/${m.id}`)}
+										onClick={() => router.push(`/study-types/${m.id}/method`)}
 										className="cursor-pointer border-b border-[var(--color-border)] last:border-b-0 hover:bg-[var(--color-hover)]"
 									>
 										<td className="px-5 py-3.5">
 											<div className="flex flex-wrap items-center gap-2">
-												<Link href={`/study-types/${m.id}`} className="font-semibold text-[var(--color-ink)] no-underline hover:text-[var(--color-accent)]">
+												<Link href={`/study-types/${m.id}/method`} className="font-semibold text-[var(--color-ink)] no-underline hover:text-[var(--color-accent)]">
 													{m.name}
 												</Link>
 												<FamilyPill family={m.family} />

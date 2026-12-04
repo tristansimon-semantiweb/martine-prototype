@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { usePathname, useSearchParams } from "next/navigation";
 import { useMartine } from "@/shared/hooks/useMartine";
 import { useToast } from "@/shared/components/ui/Toast";
@@ -15,6 +15,7 @@ import { taskMeta } from "@/features/phase/PhaseParts";
 import { methodPhases, removedPhases, type MethodPhaseView } from "./methodModel";
 import { EditableTask, PhaseSuggestions, nextVersion } from "./MethodTask";
 import { CatalogDrawer, type Tab } from "./CatalogDrawer";
+import { StepResources } from "./StepResources";
 
 const card = "rounded-[var(--radius-lg)] border border-[var(--color-border)] bg-[var(--color-surface)] shadow-[var(--shadow-xs)]";
 const prop = "text-[11px] font-semibold uppercase tracking-wide text-[var(--color-ink-muted)]";
@@ -30,12 +31,12 @@ export function MethodView({ id }: { id: string }) {
 	const pathname = usePathname();
 	const params = useSearchParams();
 	const m = methodEntry(id);
-	if (!m) return null;
 
 	const draft = drafts[id];
 	const phases = methodPhases(id, draft, suggestions);
 	const isOwner = role === "method_owner";
-	const open = phases.find((p) => p.id === params.get("phase")) ?? phases.find((p) => p.suggestions.length) ?? phases[0];
+	// The owner opens on a phase with a suggestion to review; anyone else, at the start.
+	const open = phases.find((p) => p.id === params.get("phase")) ?? (isOwner ? phases.find((p) => p.suggestions.length) : undefined) ?? phases[0];
 	const taskKey = params.get("task");
 	const addKey = params.get("add");
 	const tabParam = params.get("tab");
@@ -46,7 +47,15 @@ export function MethodView({ id }: { id: string }) {
 		for (const [k, v] of Object.entries(q)) if (v) next.set(k, v);
 		window.history.replaceState(null, "", next.size ? `${pathname}?${next}` : pathname);
 	};
+	// The phase opened by default goes into the address, so it stays open when
+	// what chose it changes (a suggestion accepted).
+	const openId = open?.id;
+	const pinned = params.get("phase");
+	useEffect(() => {
+		if (!pinned && openId) window.history.replaceState(null, "", `${window.location.pathname}?phase=${encodeURIComponent(openId)}`);
+	}, [pinned, openId]);
 
+	if (!m) return null;
 	if (!open) {
 		return (
 			<div className="mx-auto max-w-[1240px] [&>*]:max-w-[820px] px-6 py-8">
@@ -239,6 +248,8 @@ function MethodPhasePage({ methodId, phase, isOwner, onOpenTask }: { methodId: s
 				</dl>
 				<PhaseSuggestions methodId={methodId} phase={phase} isOwner={isOwner} />
 			</section>
+
+			<StepResources methodId={methodId} phase={phase} />
 
 			<section aria-labelledby="tasks-h" className={card}>
 				<h3 id="tasks-h" className="m-0 flex items-baseline gap-2 border-b border-[var(--color-border)] px-6 py-3.5 font-[family-name:var(--font-body)] text-lg font-semibold">

@@ -4,6 +4,36 @@
   },
   "entries": [
     {
+      "date": "2026-12-04",
+      "summary": "The MVP guides the analyst: Start a study, what each step needs, past studies, Ask Martine.",
+      "items": [
+        {
+          "kind": "new",
+          "title": "Start a study",
+          "text": "The MVP opens on one question: what study are you starting? Write it (the type, the client or brand, the theme) or pick an example: Martine answers with how to run it (the study type and its method), where to start (the first step and its documentation, skills and tools) and the past studies to look at, same client first.",
+          "href": "/start"
+        },
+        {
+          "kind": "new",
+          "title": "What you need at each step",
+          "text": "A study type now opens on its method, step 0 first. Each step starts with what it needs: best practices and documentation, the skills and tools that do it, and what past studies of this type produced at that step. A step with no documentation says so.",
+          "href": "/study-types/trend_report/method"
+        },
+        {
+          "kind": "new",
+          "title": "Past studies",
+          "text": "The study repository (the shared Drive, indexed): each past study with its documents by step. Method documents are reusable on any study; a client’s own material is marked and kept to that client’s studies. Fictional studies.",
+          "href": "/past-studies"
+        },
+        {
+          "kind": "changed",
+          "title": "Ask Martine in the MVP",
+          "text": "Ask Martine is on from the MVP and guides: “I’m starting a trend report for Maison Arlette, what should I use?”, “best practices for the Talkwalker queries step?”, “which past studies for Lumen Café?”. Each answer links its sources: the method, the step, the guides, the past studies.",
+          "href": "/start"
+        }
+      ]
+    },
+    {
       "date": "2026-12-03",
       "summary": "The MVP and the vision, set in Admin; Martine in Claude.",
       "items": [

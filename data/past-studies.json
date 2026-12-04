@@ -1,0 +1,242 @@
+{
+  "_meta": {
+    "note": "The study repository the guide draws on: past studies as the shared Google Drive holds them, one folder each. Fictional clients and documents, written for the prototype (AI-assisted). A document is 'method' (reusable on any study: queries, codebook, structure) or 'client' (the client's own material: shown for the same client only). 'phase' is the step of the study type's method it belongs to."
+  },
+  "source": "Google Drive, Studies repository",
+  "studies": [
+    {
+      "id": "TR-2604-02",
+      "title": "Trend watch: scalp care",
+      "client": "Maison Arlette",
+      "brand": "Arlette Capillaire",
+      "method": "trend_report",
+      "delivered": "2026-05-20",
+      "markets": [
+        "France",
+        "UK"
+      ],
+      "lead": "claire",
+      "docs": [
+        {
+          "name": "Talkwalker queries, scalp care, FR and UK",
+          "type": "Sheet",
+          "phase": "2",
+          "kind": "method"
+        },
+        {
+          "name": "Noise audit and exclusions",
+          "type": "Sheet",
+          "phase": "2",
+          "kind": "method"
+        },
+        {
+          "name": "Sizing workbook",
+          "type": "Excel",
+          "phase": "3",
+          "kind": "method"
+        },
+        {
+          "name": "TikTok sample codebook",
+          "type": "Sheet",
+          "phase": "4",
+          "kind": "method"
+        },
+        {
+          "name": "Storyline and outline",
+          "type": "Doc",
+          "phase": "5",
+          "kind": "client"
+        },
+        {
+          "name": "Final deck, scalp care",
+          "type": "Deck",
+          "phase": "7",
+          "kind": "client"
+        }
+      ]
+    },
+    {
+      "id": "TR-2510-02",
+      "title": "Trend watch: clean beauty",
+      "client": "Maison Arlette",
+      "brand": "Maison Arlette",
+      "method": "trend_report",
+      "delivered": "2025-11-14",
+      "markets": [
+        "France",
+        "Germany"
+      ],
+      "lead": "claire",
+      "docs": [
+        {
+          "name": "Talkwalker queries, clean beauty, FR and DE",
+          "type": "Sheet",
+          "phase": "2",
+          "kind": "method"
+        },
+        {
+          "name": "Trend library and shortlist",
+          "type": "Sheet",
+          "phase": "5",
+          "kind": "method"
+        },
+        {
+          "name": "Final deck, clean beauty",
+          "type": "Deck",
+          "phase": "7",
+          "kind": "client"
+        }
+      ]
+    },
+    {
+      "id": "TR-2602-05",
+      "title": "Trend watch: functional coffee",
+      "client": "Lumen Café",
+      "brand": "Lumen Café",
+      "method": "trend_report",
+      "delivered": "2026-03-12",
+      "markets": [
+        "UK",
+        "Germany"
+      ],
+      "lead": "sam",
+      "docs": [
+        {
+          "name": "Talkwalker queries, functional coffee",
+          "type": "Sheet",
+          "phase": "2",
+          "kind": "method"
+        },
+        {
+          "name": "Archetypes template",
+          "type": "Slides",
+          "phase": "5",
+          "kind": "method"
+        },
+        {
+          "name": "Final deck, functional coffee",
+          "type": "Deck",
+          "phase": "7",
+          "kind": "client"
+        }
+      ]
+    },
+    {
+      "id": "BA-2605-03",
+      "title": "Maison Arlette brand audit",
+      "client": "Maison Arlette",
+      "brand": "Maison Arlette",
+      "method": "brand_audit",
+      "delivered": "2026-06-30",
+      "markets": [
+        "France",
+        "Spain"
+      ],
+      "lead": "claire",
+      "docs": [
+        {
+          "name": "Crawl plan, TikTok and Reddit",
+          "type": "Sheet",
+          "phase": "2",
+          "kind": "method"
+        },
+        {
+          "name": "Brand and competitor queries",
+          "type": "Sheet",
+          "phase": "3",
+          "kind": "method"
+        },
+        {
+          "name": "Facet list, brand audit",
+          "type": "Sheet",
+          "phase": "4",
+          "kind": "method"
+        },
+        {
+          "name": "Sentiment slides",
+          "type": "Deck",
+          "phase": "5",
+          "kind": "client"
+        },
+        {
+          "name": "Final deck, brand audit",
+          "type": "Deck",
+          "phase": "10",
+          "kind": "client"
+        }
+      ]
+    },
+    {
+      "id": "BA-2509-01",
+      "title": "Lumen Café brand audit, wave 1",
+      "client": "Lumen Café",
+      "brand": "Lumen Café",
+      "method": "brand_audit",
+      "delivered": "2025-10-03",
+      "markets": [
+        "France"
+      ],
+      "lead": "sam",
+      "docs": [
+        {
+          "name": "Crawl plan, Instagram and Reddit",
+          "type": "Sheet",
+          "phase": "2",
+          "kind": "method"
+        },
+        {
+          "name": "Brand and competitor queries, coffee",
+          "type": "Sheet",
+          "phase": "3",
+          "kind": "method"
+        },
+        {
+          "name": "Competitor corpus scope",
+          "type": "Doc",
+          "phase": "4",
+          "kind": "client"
+        },
+        {
+          "name": "Top topics slides",
+          "type": "Deck",
+          "phase": "7",
+          "kind": "client"
+        },
+        {
+          "name": "Final deck, wave 1",
+          "type": "Deck",
+          "phase": "10",
+          "kind": "client"
+        }
+      ]
+    },
+    {
+      "id": "IT-2609-03",
+      "title": "Ingredients 2027, wave 2",
+      "client": "Maison Arlette",
+      "brand": "Maison Arlette",
+      "method": "ingredients_tracker",
+      "delivered": "2026-11-06",
+      "markets": [
+        "France",
+        "UK",
+        "US"
+      ],
+      "lead": "marie",
+      "docs": [
+        {
+          "name": "Ingredient list and synonyms",
+          "type": "Sheet",
+          "phase": "1",
+          "kind": "method"
+        },
+        {
+          "name": "Wave 2 dashboard",
+          "type": "Sheet",
+          "phase": "3",
+          "kind": "client"
+        }
+      ]
+    }
+  ]
+}

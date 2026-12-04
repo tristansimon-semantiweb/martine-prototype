@@ -16,3 +16,4 @@ This version has breaking changes: APIs, conventions, and file structure may all
 - Every change people will notice gets a line in `data/whats-new.json` (newest first): it feeds What's new in the sidebar.
 - What the prototype shows is set in Admin (`src/shared/lib/features.ts`): the MVP (the methods: owners edit, create, delete; analysts request skills and suggest changes) by default, or the vision (studies, corpora and the Explorer, Ask Martine). A page of the vision checks `has` from `useMartine`.
 - Martine shows in Claude as an MCP App: `/mcp` (server), `ui://martine/app.html` (the view framing the app), `/embed` (sign-in of the frame). See `docs/MCP-APP.md`.
+- The MVP guides the analyst: Start a study (`/start`), what each step needs (`src/features/methods/StepResources.tsx`), past studies (`data/past-studies.json`, the Drive repository), Ask Martine. The rules that read a request and find resources live in `src/shared/lib/guide.ts`.

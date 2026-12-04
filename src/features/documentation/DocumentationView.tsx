@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { useSearchParams } from "next/navigation";
 import { ExternalLink } from "lucide-react";
 import { TopBand } from "@/shared/components/layout/TopBand";
 import { Modal } from "@/shared/components/ui/Modal";
@@ -20,6 +21,11 @@ export function DocumentationView() {
 	const help = useHelp();
 	const [adding, setAdding] = useState(false);
 	const [q, setQ] = useState("");
+	const pointed = useSearchParams().get("doc");
+	// A guide pointed at (from Ask Martine): in view, and lit.
+	useEffect(() => {
+		if (pointed) document.getElementById(`doc-${pointed}`)?.scrollIntoView({ block: "center" });
+	}, [pointed]);
 	const rows = help.all.filter((d) => !q.trim() || `${d.title} ${d.about} ${d.kind}`.toLowerCase().includes(q.trim().toLowerCase()));
 
 	return (
@@ -51,7 +57,7 @@ export function DocumentationView() {
 						</thead>
 						<tbody>
 							{rows.map((d) => (
-								<tr key={d.id} className="border-b border-[var(--color-border)] align-top last:border-b-0">
+								<tr key={d.id} id={`doc-${d.id}`} className={`border-b border-[var(--color-border)] align-top last:border-b-0 ${d.id === pointed ? "bg-[var(--color-accent-dim)]" : ""}`}>
 									<td className="px-5 py-3">
 										<div className="font-semibold">{d.title}</div>
 										{d.about && <div className="max-w-[420px] text-sm text-[var(--color-ink-secondary)]">{d.about}</div>}

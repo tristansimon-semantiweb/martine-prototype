@@ -9,8 +9,8 @@ import { cn } from "@/shared/lib/cn";
 const card = "rounded-[var(--radius-lg)] border border-[var(--color-border)] bg-[var(--color-surface)] shadow-[var(--shadow-xs)]";
 
 const ABOUT: Record<Preset, string> = {
-	mvp: "The methods: the study types and their phases and tasks, which their owners edit, create and delete; the analysts request a skill or suggest a change on a step. Tools, skills and documentation.",
-	vision: "The MVP, plus the studies (steps, files, team), their corpora and the Explorer, and Ask Martine.",
+	mvp: "Start a study and the guide: the study types, step by step with their documentation, skills, tools and examples from past studies; Ask Martine. The owners edit, create and delete the methods; the analysts request a skill or suggest a change on a step.",
+	vision: "The MVP, plus the studies (steps, files, team), their corpora and the Explorer.",
 };
 
 // What the prototype shows: the MVP or the vision, with a preset or feature by

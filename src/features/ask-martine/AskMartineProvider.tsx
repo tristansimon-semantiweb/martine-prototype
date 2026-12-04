@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { askScripts } from "@/shared/lib/data";
 import { useMartine } from "@/shared/hooks/useMartine";
 import type { AskScript } from "@/shared/lib/types";
+import { GUIDE_QUESTIONS, guideAnswer } from "@/shared/lib/guide";
 
 // Ported from R&R's ChatDrawerProvider and useAskAi, reduced to what Martine
 // needs: one drawer, one conversation per scope, scripted answers only (no
@@ -34,13 +35,20 @@ function matchScript(question: string, study: string | null): AskScript | null {
 	return best?.script ?? null;
 }
 
-export function suggestionsFor(study: string | null): AskScript[] {
-	return askScripts.filter((s) => (study ? s.scope === "study" && s.study === study : s.scope === "all"));
+// Without studies (the MVP), the guide's questions; with them, the scripted
+// ones of the study in view, or across studies, then the guide's.
+export function suggestionsFor(study: string | null, withStudies = true): AskScript[] {
+	const guide = GUIDE_QUESTIONS.map((question, i) => ({ id: `guide-${i}`, scope: "all" as const, question, keywords: [], answer: "", sources: [] }));
+	if (!withStudies) return guide;
+	const scripted = askScripts.filter((s) => (study ? s.scope === "study" && s.study === study : s.scope === "all"));
+	return study ? scripted : [...scripted, ...guide];
 }
 
 function useAskMartineState() {
 	const pathname = usePathname();
-	const scope = studyFromPath(pathname);
+	const { has } = useMartine();
+	const withStudies = has.studies;
+	const scope = withStudies ? studyFromPath(pathname) : null;
 	const key = scope ?? "all";
 	const [open, setOpen] = useState(false);
 	const [threads, setThreads] = useState<Record<string, Turn[]>>({});
@@ -59,14 +67,15 @@ function useAskMartineState() {
 			setThreads((t) => ({ ...t, [k]: [...(t[k] ?? []), { id, question: q, script: null, thinking: true }] }));
 			// A short pause so the answer doesn't flash in (as in R&R).
 			window.setTimeout(() => {
-				const script = matchScript(q, study);
+				// The scripted answers on studies first (with studies on), else the guide.
+				const script = (withStudies ? matchScript(q, study) : null) ?? guideAnswer(q);
 				setThreads((t) => ({
 					...t,
 					[k]: (t[k] ?? []).map((x) => (x.id === id ? { ...x, script, thinking: false } : x)),
 				}));
 			}, 550);
 		},
-		[scope],
+		[scope, withStudies],
 	);
 
 	const newConversation = useCallback((study: string | null = scope) => setThreads((t) => ({ ...t, [study ?? "all"]: [] })), [scope]);
@@ -75,7 +84,6 @@ function useAskMartineState() {
 
 	// ⌘K / Ctrl+K opens Ask Martine from anywhere, as Ask AI in R&R (when it
 	// is part of what the prototype shows).
-	const { has } = useMartine();
 	const enabled = has.askMartine;
 	useEffect(() => {
 		if (!enabled) return;
@@ -89,7 +97,8 @@ function useAskMartineState() {
 		return () => window.removeEventListener("keydown", onKey);
 	}, [enabled]);
 
-	return { open, openChat, closeChat, scope, turns, turnsFor, ask, newConversation };
+	const suggestions = useCallback((study: string | null) => suggestionsFor(study, withStudies), [withStudies]);
+	return { open, openChat, closeChat, scope, turns, turnsFor, ask, newConversation, suggestions, withStudies };
 }
 
 type Value = ReturnType<typeof useAskMartineState>;

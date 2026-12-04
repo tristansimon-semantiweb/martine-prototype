@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { BookOpen, FolderKanban, Layers, PanelLeftClose, PanelLeftOpen, Puzzle, SlidersHorizontal, Wrench, X } from "lucide-react";
+import { BookOpen, FolderKanban, Layers, PanelLeftClose, PanelLeftOpen, Puzzle, SlidersHorizontal, Wrench, X, Compass, FolderOpen } from "lucide-react";
 import { cn } from "@/shared/lib/cn";
 import { useSidebar } from "@/shared/hooks/useSidebar";
 import { useMartine } from "@/shared/hooks/useMartine";
@@ -20,6 +20,7 @@ const GROUPS = [
 	{
 		label: "Library",
 		items: [
+			{ href: "/past-studies", label: "Past studies", icon: FolderOpen },
 			{ href: "/tools", label: "Tools", icon: Wrench },
 			{ href: "/skills", label: "Skills", icon: Puzzle },
 			{ href: "/documentation", label: "Documentation", icon: BookOpen },
@@ -56,7 +57,7 @@ export function Sidebar() {
 				style={{ zIndex: "var(--z-sidebar)" }}
 			>
 				<div className={cn("flex h-[var(--band-h)] shrink-0 items-center gap-2.5 border-b border-[var(--color-border)] px-[18px]", collapsed && "md:flex-col md:justify-center md:gap-1.5 md:px-0")}>
-					<Link href={has.studies ? "/" : "/study-types"} title="Martine" aria-label="Martine, home" className="flex h-7 items-center rounded-[var(--radius-sm)] bg-[var(--color-accent)] px-2.5 text-sm font-bold text-white no-underline hover:opacity-90">
+					<Link href={has.studies ? "/" : "/start"} title="Martine" aria-label="Martine, home" className="flex h-7 items-center rounded-[var(--radius-sm)] bg-[var(--color-accent)] px-2.5 text-sm font-bold text-white no-underline hover:opacity-90">
 						M
 					</Link>
 					<span className={cn("leading-tight", collapsed && "md:hidden")}>
@@ -86,6 +87,21 @@ export function Sidebar() {
 
 
 				<nav aria-label="Sections" className={cn("flex flex-col gap-0.5 overflow-y-auto p-3", collapsed && "md:px-2")}>
+					{!has.studies && (
+						<Link
+							href="/start"
+							title={collapsed ? "Start a study" : undefined}
+							aria-current={pathname === "/start" ? "page" : undefined}
+							className={cn(
+								"flex items-center gap-2.5 rounded-[var(--radius-sm)] px-2.5 py-2 text-[15px] font-semibold transition-colors",
+								collapsed && "md:justify-center md:px-0",
+								pathname === "/start" ? "bg-[var(--color-accent-dim)] text-[var(--color-accent)]" : "text-[var(--color-ink)] hover:bg-[var(--color-hover)]",
+							)}
+						>
+							<Compass size={17} aria-hidden className="shrink-0 text-[var(--color-accent)]" />
+							<span className={cn(hide)}>Start a study</span>
+						</Link>
+					)}
 					{has.studies && (
 					<Link
 						href="/"
@@ -101,7 +117,7 @@ export function Sidebar() {
 						<span className={cn(hide)}>Studies</span>
 					</Link>
 					)}
-					{GROUPS.map((g, i) => (
+					{GROUPS.map((g) => (
 						<div key={g.label} role="group" aria-labelledby={`nav-${g.label}`} className="flex flex-col gap-0.5">
 							<div
 								id={`nav-${g.label}`}
@@ -109,7 +125,6 @@ export function Sidebar() {
 									"mx-2.5 mb-1 mt-4 border-t border-[var(--color-border)] pt-3 text-[11px] font-semibold uppercase tracking-wide text-[var(--color-ink-muted)]",
 									collapsed && "md:mx-1 md:mb-0 md:mt-3 md:pt-2",
 									// Without studies (MVP), the methodology opens the sidebar.
-									i === 0 && !has.studies && "mt-1 border-t-0 pt-1",
 								)}
 							>
 								<span className={cn(hide)}>{g.label}</span>

@@ -4,7 +4,7 @@ import { useEffect, useRef } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import { Maximize2, MessageCircle, Plus, X } from "lucide-react";
 import { Portal } from "@/shared/components/ui/Portal";
-import { useAskMartine, suggestionsFor } from "./AskMartineProvider";
+import { useAskMartine } from "./AskMartineProvider";
 import { EmptyState, TurnBlock } from "./components/ChatThread";
 import { ChatInput } from "./components/ChatInput";
 
@@ -14,7 +14,7 @@ import { ChatInput } from "./components/ChatInput";
 export function ChatDrawer() {
 	const pathname = usePathname();
 	const router = useRouter();
-	const { open, closeChat, scope, turns, ask, newConversation } = useAskMartine();
+	const { open, closeChat, scope, turns, ask, newConversation, suggestions, withStudies } = useAskMartine();
 	const bottomRef = useRef<HTMLDivElement>(null);
 
 	useEffect(() => {
@@ -78,13 +78,13 @@ export function ChatDrawer() {
 
 				<div className="flex-1 overflow-y-auto px-4 py-4">
 					{turns.length === 0 ? (
-						<EmptyState study={scope} suggestions={suggestionsFor(scope)} onPick={(q) => ask(q)} />
+						<EmptyState guide={!withStudies} study={scope} suggestions={suggestions(scope)} onPick={(q) => ask(q)} />
 					) : (
 						<div className="flex flex-col gap-5">
 							{turns.map((t) => (
-								<TurnBlock key={t.id} turn={t} study={scope} onNavigate={closeChat} />
+								<TurnBlock key={t.id} guide={!withStudies} turn={t} study={scope} onNavigate={closeChat} />
 							))}
-							{suggestionsFor(scope)
+							{suggestions(scope)
 								.filter((s) => !turns.some((t) => t.question === s.question))
 								.slice(0, 2)
 								.map((s) => (

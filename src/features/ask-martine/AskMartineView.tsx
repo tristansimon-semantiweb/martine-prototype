@@ -6,7 +6,7 @@ import { useSearchParams } from "next/navigation";
 import { Plus } from "lucide-react";
 import { TopBand } from "@/shared/components/layout/TopBand";
 import { useMartine } from "@/shared/hooks/useMartine";
-import { useAskMartine, suggestionsFor } from "./AskMartineProvider";
+import { useAskMartine } from "./AskMartineProvider";
 import { EmptyState, TurnBlock } from "./components/ChatThread";
 import { ChatInput } from "./components/ChatInput";
 
@@ -15,7 +15,7 @@ import { ChatInput } from "./components/ChatInput";
 export function AskMartineView() {
 	const params = useSearchParams();
 	const { studies } = useMartine();
-	const { turnsFor, ask, newConversation } = useAskMartine();
+	const { turnsFor, ask, newConversation, suggestions, withStudies } = useAskMartine();
 	const requested = params.get("study");
 	const study = requested && studies.some((s) => s.id === requested) ? requested : null;
 	const current = studies.find((s) => s.id === study);
@@ -50,9 +50,9 @@ export function AskMartineView() {
 					</button>
 				)}
 				{turns.length === 0 ? (
-					<EmptyState study={study} suggestions={suggestionsFor(study)} onPick={(q) => ask(q, study)} />
+					<EmptyState guide={!withStudies} study={study} suggestions={suggestions(study)} onPick={(q) => ask(q, study)} />
 				) : (
-					turns.map((t) => <TurnBlock key={t.id} turn={t} study={study} />)
+					turns.map((t) => <TurnBlock key={t.id} guide={!withStudies} turn={t} study={study} />)
 				)}
 				<div ref={bottomRef} />
 				<div className="sticky bottom-4">
