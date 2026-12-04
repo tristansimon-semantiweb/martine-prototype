@@ -30,6 +30,7 @@ interface MartineData {
 	addedMethods?: MethodIndexEntry[]; // study types created by a method owner
 	removedMethods?: string[]; // study types deleted by a method owner
 	myTeam?: Family; // the analyst's team, asked once by Start a study
+	lastStep?: { method: string; phase: string }; // the last step of a method opened: Resume
 	studies: Study[];
 	suggestions: MethodSuggestion[];
 	drafts: Record<string, MethodDraft>; // key: method id
@@ -167,6 +168,8 @@ function useMartineState() {
 				return id;
 			},
 			setMyTeam: (team: Family) => update((d) => ({ ...d, myTeam: team })),
+			setLastStep: (method: string, phase: string) =>
+				update((d) => (d.lastStep?.method === method && d.lastStep.phase === phase ? d : { ...d, lastStep: { method, phase } })),
 			removeMethod: (id: string) => update((d) => ({ ...d, removedMethods: [...new Set([...(d.removedMethods ?? []), id])] })),
 			restoreMethod: (id: string) => update((d) => ({ ...d, removedMethods: (d.removedMethods ?? []).filter((x) => x !== id) })),
 

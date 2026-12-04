@@ -10,13 +10,13 @@
         {
           "kind": "new",
           "title": "Start a study",
-          "text": "A Start a study button at the top of the sidebar: which team you are in (asked once, remembered), then which study you are starting; Martine opens its method on the first step, with what that step needs.",
+          "text": "A Start a study button at the top of the sidebar: which team you are in (asked once, remembered), then which study you are starting; Martine opens its method on the first step, with what that step needs. Resume, under it, goes back to the last step you opened.",
           "href": "/study-types"
         },
         {
           "kind": "new",
-          "title": "What you need at each step",
-          "text": "A study type now opens on its method, step 0 first. Each step starts with what it needs, each a link to open: best practices and documentation, its skills, its tools; Walk me through in Claude takes the step task by task. A step with no documentation says so.",
+          "title": "Each step says what to do",
+          "text": "A study type opens on its method, step 0 first. Each step starts with what you deliver and when it is done (from its tasks), then what it needs: best practices and documentation, its skills, its tools, and Walk me through in Claude. Each task shows, on its row, the guide to read, the skill to run in Claude and the tool to open. Next and previous step at the bottom. A guide with no link says so.",
           "href": "/study-types/trend_report/method"
         },
         {
@@ -24,6 +24,12 @@
           "title": "Past studies",
           "text": "The study repository (the shared Drive, indexed): each past study with its documents by step. Method documents are reusable on any study; a client’s own material is marked and kept to that client’s studies. Fictional studies.",
           "href": "/past-studies"
+        },
+        {
+          "kind": "new",
+          "title": "Suggest a change from the method",
+          "text": "An analyst reading a task of a method can now suggest a change to it (Suggest a change to the method, at the bottom of the task); the method owner sees it on the step and accepts it into the next draft, or not.",
+          "href": "/study-types/trend_report/method"
         }
       ]
     },

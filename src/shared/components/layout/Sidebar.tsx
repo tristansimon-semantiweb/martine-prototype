@@ -2,11 +2,12 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { BookOpen, FolderKanban, Layers, PanelLeftClose, PanelLeftOpen, Puzzle, SlidersHorizontal, Wrench, X, FolderOpen } from "lucide-react";
+import { BookOpen, FolderKanban, Layers, PanelLeftClose, PanelLeftOpen, Puzzle, SlidersHorizontal, Wrench, X, FolderOpen, CornerDownRight } from "lucide-react";
 import { cn } from "@/shared/lib/cn";
 import { useSidebar } from "@/shared/hooks/useSidebar";
 import { useMartine } from "@/shared/hooks/useMartine";
 import { StartStudyButton } from "@/features/start/StartStudy";
+import { isRemovedMethod, methodEntry, methodFile, phaseId } from "@/shared/lib/data";
 
 // Adapted from R&R's FilterRail: same structure (an 88 px logo band lined up
 // with the page header, then the content), without the filters. The work
@@ -34,7 +35,11 @@ export function Sidebar() {
 	const { mobileOpen, setMobileOpen, collapsed, toggle } = useSidebar();
 	// Folded applies from the desktop width; the mobile drawer stays full.
 	const hide = collapsed && "md:sr-only";
-	const { has } = useMartine();
+	const { has, lastStep } = useMartine();
+	// Resume: the last step of a method opened, while it still exists.
+	const resumeMethod = lastStep && !isRemovedMethod(lastStep.method) ? methodEntry(lastStep.method) : undefined;
+	const resumePhase = resumeMethod && methodFile(resumeMethod.id)?.phases.find((p) => phaseId(p) === lastStep!.phase);
+	const resume = resumeMethod && resumePhase ? { method: resumeMethod, phase: { id: phaseId(resumePhase), num: resumePhase.phase, name: resumePhase.name } } : null;
 	const onStudies = pathname === "/" || pathname.startsWith("/studies");
 
 	return (
@@ -91,6 +96,20 @@ export function Sidebar() {
 					{!has.studies && (
 						<>
 							<StartStudyButton className={cn("w-full", collapsed && "md:hidden")} />
+							{resume && (
+								<Link
+									href={`/study-types/${resume.method.id}/method?phase=${encodeURIComponent(resume.phase.id)}`}
+									className={cn("-mt-0.5 mb-1 flex items-start gap-2 rounded-[var(--radius-sm)] px-2.5 py-1.5 text-[13px] text-[var(--color-ink-secondary)] no-underline hover:bg-[var(--color-hover)]", collapsed && "md:hidden")}
+								>
+									<CornerDownRight size={14} aria-hidden className="mt-0.5 shrink-0 text-[var(--color-accent)]" />
+									<span className="min-w-0">
+										<span className="block font-semibold text-[var(--color-accent)]">Resume</span>
+										<span className="block truncate">
+											{resume.method.name}, step {resume.phase.num}
+										</span>
+									</span>
+								</Link>
+							)}
 							{collapsed && <StartStudyButton compact className="mx-auto hidden md:inline-flex" />}
 						</>
 					)}

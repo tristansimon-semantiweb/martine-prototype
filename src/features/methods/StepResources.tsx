@@ -40,7 +40,7 @@ export function StepResources({ methodId, phase }: { methodId: string; phase: Me
 				<div className={col}>
 					<h4 className={h}>Best practices and docs</h4>
 					{docs.map((d) => (
-						<Item key={d.id} href={`/documentation?doc=${encodeURIComponent(d.id)}`} icon={<BookOpen size={14} aria-hidden />} label={d.title} meta={d.kind} />
+						<Item key={d.id} href={`/documentation?doc=${encodeURIComponent(d.id)}`} icon={<BookOpen size={14} aria-hidden />} label={d.title} meta={d.url ? d.kind : `${d.kind}, no link yet`} />
 					))}
 					{docs.length === 0 && <span className="rounded-[var(--radius-sm)] bg-[var(--color-attention-bg)] px-2 py-1 text-[13px] text-[var(--color-attention)]">No documentation for this step yet</span>}
 				</div>

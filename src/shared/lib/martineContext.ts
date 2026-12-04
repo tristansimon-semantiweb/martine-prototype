@@ -137,3 +137,16 @@ export function methodWalkthroughUrl(methodId: string, phase: { id: string; name
 	].join(" ");
 	return `https://claude.ai/new?q=${encodeURIComponent(message)}`;
 }
+
+// "Run in Claude" on a task of a study type's method (no study yet): the task
+// and its skill, identifiers only; Claude reads the rest through the connector.
+export function methodTaskClaudeUrl(methodId: string, phase: { id: string; name: string }, key: string, taskName: string, skillId: string): string {
+	const m = methodEntry(methodId);
+	const skill = skillById(skillId);
+	const message = [
+		`Martine study type ${m?.name ?? methodId} (${methodId}@${m?.version ?? "draft"}).`,
+		`Step ${phase.id}: ${phase.name}. Task ${key}: ${taskName}.`,
+		`Use the ${skill?.label ?? skillId} skill (${skillId}) and read the method and its documentation through the Martine connector.`,
+	].join(" ");
+	return `https://claude.ai/new?q=${encodeURIComponent(message)}`;
+}

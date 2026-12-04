@@ -1,6 +1,8 @@
 "use client";
 
-import { Plus } from "lucide-react";
+import { useState } from "react";
+import { MessageSquarePlus, Plus } from "lucide-react";
+import { Modal } from "@/shared/components/ui/Modal";
 import { useMartine } from "@/shared/hooks/useMartine";
 import { useToast } from "@/shared/components/ui/Toast";
 import { methodEntry, personById, skillById } from "@/shared/lib/data";
@@ -131,7 +133,47 @@ export function EditableTask({ methodId, view, isOwner, onAdd }: { methodId: str
 			)}
 			<TaskHelp methodId={methodId} taskKey={view.key} task={task} />
 			<TaskFields rows={taskRows(task, format, { skills, tools, documents, ...editors })} />
+			{!isOwner && <SuggestChange methodId={methodId} taskKey={view.key} taskName={task.task} />}
 		</div>
+	);
+}
+
+// An analyst suggests a change to a task of the method; the owner accepts it
+// into the next draft, or not.
+function SuggestChange({ methodId, taskKey, taskName }: { methodId: string; taskKey: string; taskName: string }) {
+	const { suggestChange } = useMartine();
+	const toast = useToast();
+	const [open, setOpen] = useState(false);
+	const [text, setText] = useState("");
+	const m = methodEntry(methodId);
+	const owner = m?.owner ?? "the method owner";
+	return (
+		<>
+			<button onClick={() => setOpen(true)} className="inline-flex items-center gap-1 self-start text-sm font-semibold text-[var(--color-accent)] hover:underline">
+				<MessageSquarePlus size={14} aria-hidden /> Suggest a change to the method
+			</button>
+			<Modal open={open} onClose={() => setOpen(false)} title="Suggest a change">
+				<form
+					onSubmit={(e) => {
+						e.preventDefault();
+						if (!text.trim()) return;
+						suggestChange(methodId, taskKey.split(".")[0], taskKey, text.trim());
+						toast(`Suggestion sent to ${owner}`);
+						setOpen(false);
+						setText("");
+					}}
+					className="flex flex-col gap-3 text-sm"
+				>
+					<p className="m-0 text-[var(--color-ink-muted)]">
+						On “{taskName}”, in the {m?.name.toLowerCase()} method. {owner} reviews it for the next version.
+					</p>
+					<textarea autoFocus value={text} onChange={(e) => setText(e.target.value)} rows={3} aria-label="Your suggestion for this task" placeholder="What should the method say for this task?" className="rr-input resize-y" />
+					<button type="submit" disabled={!text.trim()} className="self-start rounded-[var(--radius)] bg-[var(--color-accent)] px-4 py-2 font-semibold text-white disabled:opacity-40">
+						Send to {owner}
+					</button>
+				</form>
+			</Modal>
+		</>
 	);
 }
 
