@@ -10,7 +10,7 @@
         {
           "kind": "new",
           "title": "What you need at each step",
-          "text": "A study type now opens on its method, step 0 first. Each step starts with what it needs: best practices and documentation, its skills, its tools, and what past studies of this type produced at that step; Walk me through in Claude takes the step task by task. A step with no documentation says so.",
+          "text": "A study type now opens on its method, step 0 first. Each step starts with what it needs, each a link to open: best practices and documentation, its skills, its tools; Walk me through in Claude takes the step task by task. A step with no documentation says so.",
           "href": "/study-types/trend_report/method"
         },
         {
