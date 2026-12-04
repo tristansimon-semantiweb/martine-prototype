@@ -124,3 +124,16 @@ export function depositUrl(s: Study): string {
 	].join(" ");
 	return `https://claude.ai/new?q=${encodeURIComponent(message)}`;
 }
+
+// "Walk me through in Claude" on a step of a study type's method (no study
+// yet): Claude takes the step task by task, from the method as Martine holds it.
+export function methodWalkthroughUrl(methodId: string, phase: { id: string; name: string }): string {
+	const m = methodEntry(methodId);
+	const message = [
+		`Martine study type ${m?.name ?? methodId} (${methodId}@${m?.version ?? "draft"}).`,
+		`Walk me through step ${phase.id}: ${phase.name}, task by task.`,
+		"For each task: say what to do and the best practices, run its skill when it has one, tell me which tool to open and which documentation to read, and go through its check with me before the next one.",
+		"Read the method, its documentation and past studies through the Martine connector.",
+	].join(" ");
+	return `https://claude.ai/new?q=${encodeURIComponent(message)}`;
+}
